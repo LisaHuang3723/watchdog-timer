@@ -49,3 +49,10 @@ timeout on their own thread and raise an exception.
 - `armed` — `True` while the timer is counting down.
 - `join(timeout=None)` — wait for the worker thread to finish.
 - `WatchdogTimeout` — exception raised by `check()`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
